@@ -1,0 +1,60 @@
+PRD — Agente de Geração de STL a partir de Texto de Cotas
+
+1. Visão Geral
+O sistema será um agente que recebe uma descrição textual de uma peça mecânica (com cotas) e gera automaticamente um arquivo .stl correspondente.
+
+2. Objetivo
+Permitir que o usuário descreva uma peça em texto e receba um arquivo STL gerado automaticamente.
+
+3. Escopo (MVP)
+Incluído:
+- Entrada de texto com cotas
+- Interpretação das dimensões
+- Geração de sólidos básicos
+- Exportação em STL
+
+Não incluído:
+- Leitura de imagem
+- Geometrias complexas
+- Interface gráfica avançada
+
+4. Funcionalidades
+
+4.1 Entrada de Texto
+Texto livre ou semi-estruturado com dimensões.
+
+4.2 Parser de Cotas
+Transforma texto em estrutura JSON.
+
+4.3 Motor de Modelagem
+Geração de sólidos usando biblioteca CAD programática.
+
+4.4 Exportação
+Geração de arquivo .stl
+
+5. Arquitetura
+Texto → Parser → JSON → Motor CAD → STL
+
+6. Abordagem Técnica
+- Parsing via regex (MVP)
+- Evolução para IA
+- Modelagem com biblioteca CAD
+
+7. Regras
+- Unidade padrão: mm
+- "100x50" = largura x profundidade
+- "altura" = eixo Z
+
+8. Limitações
+- Ambiguidade textual
+- Sem suporte a modelos complexos
+
+9. Roadmap
+Fase 1: Básico (box + furo)
+Fase 2: Mais features
+Fase 3: Interface
+Fase 4: IA
+
+10. Critérios de Sucesso
+- STL válido gerado
+- Tempo < 5s
